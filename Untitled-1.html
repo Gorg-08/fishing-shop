@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe&Coffee - Лучший кофе в городе</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f1e8;
+            color: #3e2723;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6d4c41 0%, #8d6e63 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #795548 0%, #6d4c41 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .hero h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+        }
+
+        .menu-section {
+            margin: 50px 0;
+        }
+
+        .menu-section h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #6d4c41;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #8d6e63;
+            padding-bottom: 15px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            overflow: visible;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #a1887f 0%, #8d6e63 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center bottom;
+            transition: transform 0.4s ease;
+            transform: translateY(40px);
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: translateY(0);
+        }
+
+        .menu-grid .menu-item:nth-child(4) .menu-item-image img {
+            transform: scale(1.3) translateY(20px);
+        }
+
+        .menu-grid .menu-item:nth-child(4):hover .menu-item-image img {
+            transform: scale(1.3) translateY(0);
+        }
+
+        .menu-grid .menu-item:nth-child(9) .menu-item-image img {
+            transform: translateY(20px);
+        }
+
+        .menu-grid .menu-item:nth-child(9):hover .menu-item-image img {
+            transform: translateY(0);
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-name {
+            font-size: 1.3em;
+            color: #6d4c41;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .menu-item-description {
+            color: #795548;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-item-price {
+            font-size: 1.5em;
+            color: #8d6e63;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #6d4c41 0%, #8d6e63 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            font-size: 1.1em;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 1.5em;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>☕ Vibe&Coffee</h1>
+        <p>Лучший кофе в городе</p>
+    </header>
+
+    <div class="container">
+        <div class="hero">
+            <h2>Добро пожаловать в Vibe&Coffee</h2>
+            <p>Наслаждайтесь лучшим кофе, который подарит вам идеальный вкус и энергию на весь день!</p>
+        </div>
+
+        <div class="menu-section">
+            <h2>Наше Меню</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="эспрессо.png" alt="Эспрессо"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Эспрессо</div>
+                        <div class="menu-item-description">Крепкий и насыщенный классический кофе</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="каппучино.png" alt="Капучино"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Капучино</div>
+                        <div class="menu-item-description">Нежная смесь эспрессо и молочной пены</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="латте.png" alt="Латте"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Латте</div>
+                        <div class="menu-item-description">Нежный кофе с молоком и мягкой пеной</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="маккиато.png" alt="Маккиато"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Маккиато</div>
+                        <div class="menu-item-description">Эспрессо с каплей молочной пены</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="американо.png" alt="Американо"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Американо</div>
+                        <div class="menu-item-description">Легкий и мягкий кофе с водой</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="моккачино.png" alt="Мокачино"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Мокачино</div>
+                        <div class="menu-item-description">Кофе с молоком и шоколадом</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="кофе со льдом.png" alt="Кофе со льдом"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Кофе со льдом</div>
+                        <div class="menu-item-description">Охлаждающий кофе с кубиками льда</div>
+                        <div class="menu-item-price">100 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="раф.png" alt="Раф"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Раф</div>
+                        <div class="menu-item-description">Сливочный кофе с ванилью и корицей</div>
+                        <div class="menu-item-price">120 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="корсико.png" alt="Корсико"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Корсико</div>
+                        <div class="menu-item-description">Ароматный кофе с лимоном и специями</div>
+                        <div class="menu-item-price">120 ₽</div>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-image"><img src="кофе с мороженным.png" alt="Кофе с мороженным"></div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-name">Кофе с мороженным</div>
+                        <div class="menu-item-description">Холодный кофе со сливочным мороженым</div>
+                        <div class="menu-item-price">150 ₽</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>Vibe&Coffee</h3>
+            <p>Спасибо, что выбрали нас!</p>
+            <div class="footer-info">
+                <div class="contact-item">
+                    <strong>📞 Телефон:</strong>
+                    <span>8 800 535 35</span>
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email:</strong>
+                    <span>Coffe123@mail.com</span>
+                </div>
+            </div>
+            <p style="margin-top: 20px; opacity: 0.8;">© 2024 Vibe&Coffee. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
